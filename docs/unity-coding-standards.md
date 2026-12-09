@@ -2,32 +2,38 @@
 
 ## Member order
 
-Order class members as follows:
+Use this order for class members.
 
-1. Constants
-2. Events
-3. Properties
-4. Fields
-5. Methods
+1. Public constants
+2. Private constants
+3. Events
+4. Properties
+5. Fields marked with `[SerializeField]`
+6. `readonly` fields
+7. Remaining fields
+8. Unity lifecycle methods in lifecycle order
+9. Constructors, destructors, `Construct`, and `Dispose`
+10. Remaining public methods
+11. Remaining private methods
 
-Order constructors and operators with methods. Apply the order separately within each nested class.
+Apply the same order within each nested class.
 
 ## Do
 
 - Declare every concrete class `sealed` unless it is intentionally designed for inheritance.
 - Use only `public` and `private` access modifiers.
-- Use `SNAKE_UPPER_CASE` for constants.
+- Use `UPPER_SNAKE_CASE` for constants.
 - Use `_camelCase` for private fields.
-- Prefix methods returning `IEnumerator` with `IE_`, except `[UnityTest]` methods, which keep their sentence-style test names.
+- Prefix methods that return `IEnumerator` with `IE_`. Keep sentence-style names for methods marked with `[UnityTest]`.
 - Use `string.Empty` instead of `""`.
-- Place every `[SerializeField]` field under one of these Inspector headers: `[Header("References")]` for scene or prefab object and component references, `[Header("Assets")]` for asset references, or `[Header("Configs")]` for settings.
-- When renaming a serialized Unity field, update its serialized name and reassign its references in affected prefabs and scenes.
-- Name test methods as readable sentences with words separated by underscores, such as `Available_inventory_space_item_is_accepted()`.
+- Group `[SerializeField]` fields under these Inspector headers in order. Use `[Header("Assets")]` for asset references, `[Header("References")]` for scene or prefab objects and components, and `[Header("Configs")]` for settings. Use `[Space]` between subgroups within a header.
+- When renaming a serialized field, update its name in code and reassign its references in every affected prefab and scene.
+- Name tests as readable sentences with underscores between words, such as `Available_inventory_space_item_is_accepted()`.
 
 ## Don’t
 
-- Never use `FormerlySerializedAs` to migrate renamed serialized fields.
-- Avoid runtime `GetComponent` calls for components that can be assigned in the Unity Editor. Serialize the reference and assign it in the Inspector.
-- Never use null propagation or coalescing (`?.`, `??`, or `??=`) on Unity objects such as `MonoBehaviour`, `ScriptableObject`, and `Component`.
-- Serialize button fields. Add `onClick` listeners in `Awake()`, remove them in `OnDestroy()`, and keep prefab `On Click ()` lists empty.
-- Use TextMesh Pro's `SetText(...)` instead of assigning through `text`.
+- Never use `[FormerlySerializedAs]` when renaming serialized fields.
+- Avoid calling `GetComponent` at runtime for components you can assign in the Inspector. Serialize the reference and assign it there.
+- Never use `?.`, `??`, or `??=` on Unity objects such as `MonoBehaviour`, `ScriptableObject`, and `Component`.
+- Leave prefab `On Click ()` lists empty. Serialize button fields, add `onClick` listeners in `Awake()`, and remove them in `OnDestroy()`.
+- Avoid assigning directly to TextMesh Pro's `text` property. Use `SetText(...)`.
