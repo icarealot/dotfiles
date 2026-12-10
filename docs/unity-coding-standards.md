@@ -16,7 +16,7 @@ Use this order for class members.
 10. Remaining public methods
 11. Remaining private methods
 
-Apply the same order within each nested class.
+Add space between each group. Apply the same order within each nested class.
 
 ## Do
 
