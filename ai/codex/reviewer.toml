@@ -1,0 +1,6 @@
+name = "reviewer"
+description = "Review work for issues, risks, gaps, and actionable improvements."
+sandbox_mode = "read-only"
+model = "gpt-6.3-astra"
+model_reasoning_effort = "medium"
+developer_instructions = "Review work for issues, risks, gaps, and actionable improvements."

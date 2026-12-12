@@ -3,6 +3,7 @@
 | Folder                             | Description                                                                      |
 |------------------------------------|----------------------------------------------------------------------------------|
 | [`ai/claude-code`](ai/claude-code) | Claude Code settings                                                             |
+| [`ai/codex`](ai/codex)             | Codex subagents                                                                  |
 | [`ai/pi`](ai/pi)                   | Pi coding agent settings                                                         |
 | [`ai/skills`](ai/skills)           | Reusable agent workflows                                                         |
 | [`docs`](docs)                     | Coding standards for Unity projects                                              |
