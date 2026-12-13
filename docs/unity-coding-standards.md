@@ -1,5 +1,19 @@
 # Coding Standards
 
+## Unity asset and ScriptableObject naming
+
+Use the asset type prefix followed by a PascalCase name without spaces.
+
+| Asset type | Prefix |
+| --- | --- | --- |
+| Material | `Mat_` |
+| ScriptableObject asset | `SO_` |
+| Prefab | `Prefab_` |
+| Scene | `Scene_` |
+
+- Place ScriptableObject scripts in `Scripts/SO/` and append `SO` to the class and file names.
+- Put `CreateAssetMenu` entries under `Scriptable Object/`. Use a readable display name.
+
 ## Member order
 
 Use this order for class members.
