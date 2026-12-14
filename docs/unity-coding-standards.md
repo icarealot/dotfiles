@@ -5,7 +5,7 @@
 Use the asset type prefix followed by a PascalCase name without spaces.
 
 | Asset type | Prefix |
-| --- | --- | --- |
+| --- | --- |
 | Material | `Mat_` |
 | ScriptableObject asset | `SO_` |
 | Prefab | `Prefab_` |
@@ -13,6 +13,14 @@ Use the asset type prefix followed by a PascalCase name without spaces.
 
 - Place ScriptableObject scripts in `Scripts/SO/` and append `SO` to the class and file names.
 - Put `CreateAssetMenu` entries under `Scriptable Object/`. Use a readable display name.
+
+## Prefabs and runtime object creation
+
+- Never call `AddComponent` at runtime. Attach required components in the Unity Editor.
+- Place children that always exist for the lifetime of their parent directly in the parent prefab or scene. Assign their `[SerializeField]` references in the Inspector.
+- Use nested prefabs for reusable children that share their parent's lifetime.
+- Use `Instantiate` with complete prefabs when runtime data determines the number of instances or when objects must be created on demand.
+- Keep procedural data generation separate from GameObject creation. Assign generated meshes, sprites and textures to existing components.
 
 ## Member order
 
@@ -35,7 +43,7 @@ Add space between each group. Apply the same order within each nested class.
 ## Do
 
 - Declare every concrete class `sealed` unless it is intentionally designed for inheritance.
-- Use only `public` and `private` access modifiers.
+- Use only `public`, `protected` and `private` access modifiers.
 - Use `UPPER_SNAKE_CASE` for constants.
 - Use `_camelCase` for private fields.
 - Prefix methods that return `IEnumerator` with `IE_`. Keep sentence-style names for methods marked with `[UnityTest]`.
