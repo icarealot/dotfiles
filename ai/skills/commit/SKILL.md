@@ -1,6 +1,6 @@
 ---
 name: commit
-description: Propose and create conventional commits. Trigger on "commit", "create a commit", or any request to save changes.
+description: Propose conventional commit messages. Trigger on "commit", "create a commit", or any request to save changes.
 ---
 
 # Workflow
@@ -8,7 +8,6 @@ description: Propose and create conventional commits. Trigger on "commit", "crea
 1. Run `git status`. Stop if this is not a Git repository or nothing is staged.
 2. Run `git diff --staged` and use the conversation context to understand why the changes were made.
 3. Propose one commit message following the rules below.
-4. Get explicit approval. Commit only after approval.
 
 # Format
 
