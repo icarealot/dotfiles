@@ -69,3 +69,9 @@ Order class members as follows, with a blank line between groups. Apply the same
 - For UI Toolkit `DataBinding`, configure `BindingUpdateTrigger.OnSourceChanged` with `INotifyBindablePropertyChanged` and `[CreateProperty]` in C#, and clear bindings on unbind, instead of relying on the default `EveryUpdate` polling trigger.
 - Leave prefab `On Click ()` lists empty. Serialize button fields, add `onClick` listeners in `Awake()`, and remove them in `OnDestroy()`.
 - Use `SetText(...)` instead of assigning directly to TextMesh Pro's `text` property.
+
+## Validation
+
+- Do not add `OnValidate()` methods. Use Inspector attributes (`[Range]`, `[Min]`) for single-field config bounds instead of duplicating clamping in property getters.
+- Assume `[SerializeField]` references and UXML-queried elements are validly wired; do not add null checks for missing Inspector references or UXML schema mismatches.
+- Keep only guards that affect runtime logic or lifecycle (e.g., UI `Root`/`panel` readiness, screen/layout zero-size checks, gameplay/input state gates, and cross-field constraints). Do not add redundant clamps, unreachable branches, or null checks for values already guaranteed by internal callers or Unity lifecycle order (`Awake`/`OnEnable` before `OnDisable`/`OnDestroy`).
