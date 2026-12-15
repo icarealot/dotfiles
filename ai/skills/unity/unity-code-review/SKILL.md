@@ -31,7 +31,7 @@ Look for the originating spec, in this order:
 
 ### 3. Identify the standards sources
 
-- `docs/coding-standards.md`, the task/spec's agreed test seam, and the relevant ADRs for acceptance ownership. Read these sources for the Standards pass.
+- `docs/coding-standards.md` and the task/spec's agreed test seam for acceptance ownership. Read these sources for the Standards pass.
 
 On top of whatever the repo documents, the Standards axis always carries the **smell baseline** below: a fixed set of Fowler code smells (_Refactoring_, ch.3) that applies even when a repo documents nothing. Two rules bind it:
 
