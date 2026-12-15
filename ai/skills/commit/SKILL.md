@@ -1,13 +1,18 @@
 ---
 name: commit
-description: Propose conventional commit messages. Trigger on "commit", "create a commit", or any request to save changes.
+description: Propose conventional commit messages without committing. Trigger on "commit", "create a commit", or any request to save changes.
 ---
+
+# Rules
+
+- **NEVER run `git commit`** (even if the user says "commit" or "create a commit").
+- Do not stage, unstage, or modify git state—only read it and propose the commit message.
 
 # Workflow
 
 1. Run `git status`. Stop if this is not a Git repository or nothing is staged.
 2. Run `git diff --staged` and use the conversation context to understand why the changes were made.
-3. Propose one commit message following the rules below.
+3. Propose one commit message following the rules below and stop.
 
 # Format
 
